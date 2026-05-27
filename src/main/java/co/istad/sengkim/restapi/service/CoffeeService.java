@@ -1,0 +1,10 @@
+package co.istad.sengkim.restapi.service;
+
+import co.istad.sengkim.restapi.domain.Coffee;
+import co.istad.sengkim.restapi.dto.CoffeeResponse;
+
+import java.util.List;
+
+public interface CoffeeService {
+    List<CoffeeResponse> getCoffee();
+}
