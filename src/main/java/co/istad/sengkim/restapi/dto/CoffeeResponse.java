@@ -2,6 +2,7 @@ package co.istad.sengkim.restapi.dto;
 
 public record CoffeeResponse(
         String name,
-        String description
+        String description,
+        Double price
 ) {
 }
