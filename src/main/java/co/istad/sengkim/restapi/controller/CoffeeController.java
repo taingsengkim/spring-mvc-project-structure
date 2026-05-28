@@ -35,6 +35,6 @@ public class CoffeeController {
                                                     @RequestParam (required = false,defaultValue = "0") Double price){
         log.info("Reqeust Params , Name : {} , Price : {}",name,price);
         //price is just testing
-        return coffeeService.searchCoffeesByName(name);
+        return coffeeService.searchCoffeesByName(name,price);
     }
 }

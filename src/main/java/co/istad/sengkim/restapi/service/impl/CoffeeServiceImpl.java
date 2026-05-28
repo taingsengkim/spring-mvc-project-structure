@@ -40,8 +40,8 @@ public class CoffeeServiceImpl implements CoffeeService {
     }
 
     @Override
-    public List<CoffeeResponse> searchCoffeesByName(String name) {
-        return coffeeRepository.findAll().stream().filter(d->d.getName().toLowerCase().contains(name.toLowerCase().trim())  )
+    public List<CoffeeResponse> searchCoffeesByName(String name,Double price) {
+        return coffeeRepository.findAll().stream().filter(d->d.getName().toLowerCase().contains(name.toLowerCase().trim()) && d.getPrice().equals(price) )
                 .map(d->new CoffeeResponse(d.getName(),d.getDescription(),d.getPrice())).toList();
     }
 }

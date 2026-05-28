@@ -8,5 +8,5 @@ import java.util.List;
 public interface CoffeeService {
     List<CoffeeResponse> getCoffee();
     CoffeeResponse getCoffeeById(Integer id);
-    List<CoffeeResponse> searchCoffeesByName(String name);
+    List<CoffeeResponse> searchCoffeesByName(String name,Double price);
 }
