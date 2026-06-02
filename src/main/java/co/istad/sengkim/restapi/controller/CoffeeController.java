@@ -4,7 +4,9 @@ package co.istad.sengkim.restapi.controller;
 import co.istad.sengkim.restapi.domain.Coffee;
 import co.istad.sengkim.restapi.dto.CoffeeResponse;
 import co.istad.sengkim.restapi.dto.CreateCoffeeRequest;
+import co.istad.sengkim.restapi.dto.UpdateCofeeRequest;
 import co.istad.sengkim.restapi.service.CoffeeService;
+import com.oracle.svm.core.annotate.Delete;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -47,5 +49,18 @@ public class CoffeeController {
     public CoffeeResponse createCoffee(@Valid @RequestBody CreateCoffeeRequest createCoffeeRequest){
         log.info("CREATED : {}",createCoffeeRequest);
         return coffeeService.createCoffee(createCoffeeRequest);
+    }
+
+    @PutMapping("/{id}")
+    public CoffeeResponse updateCoffee(@PathVariable Integer id, @Valid @RequestBody UpdateCofeeRequest updateCofeeRequest){
+        log.info("UPDATED : {}",updateCofeeRequest);
+        return coffeeService.updateById(id,updateCofeeRequest);
+    }
+
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @DeleteMapping("/{id}")
+    public void deleteCoffee(@PathVariable Integer id){
+        log.info("DELTE COFFEE ID  : {}",id);
+        coffeeService.deleteById(id);
     }
 }
